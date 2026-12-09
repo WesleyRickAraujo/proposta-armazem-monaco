@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
 /* ================================================================
@@ -41,6 +41,7 @@
        a linguagem tipográfica das grandes. Texto: Plus Jakarta Sans. */
     --fonte-titulo: 'Archivo', 'Arial Narrow', 'Arial', sans-serif;
     --fonte-texto: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --fonte-marca: 'Fraunces', Georgia, serif;   /* a fonte da marca Deborah Ramos (só no nome) */
 
     --largura: 1320px;
     --raio: 28px;
@@ -92,9 +93,11 @@ section { padding: var(--respiro) 0; position: relative; }
 .topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; z-index: 1; }
 .marca { display: flex; align-items: center; gap: 14px; }
 .marca img { width: 44px; height: auto; flex-shrink: 0; }
-.marca b { display: block; font-family: var(--fonte-titulo); font-weight: 800; font-stretch: 100%; font-size: 21px; line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; }
+.marca b { display: block; font-family: var(--fonte-marca); font-weight: 900; font-size: 23px; line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap; }
+.marca b .deb { color: var(--vermelho); }
+.marca b .ramos { font-style: italic; color: var(--creme); }
 .marca small { display: block; font-size: 14px; color: var(--texto-suave-claro); white-space: nowrap; }
-@media (min-width: 768px) { .marca img { width: 52px; } .marca b { font-size: 24px; } }
+@media (min-width: 768px) { .marca img { width: 52px; } .marca b { font-size: 27px; } }
 .hero-corpo { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 48px; padding-bottom: 140px; position: relative; z-index: 1; }
 @media (max-height: 700px) { .hero-corpo { padding-top: 16px; padding-bottom: 72px; } .hero .sub { margin: 18px 0 26px; } }
 .hero .para { font-size: 16px; color: var(--texto-suave-claro); margin-bottom: 20px; }
@@ -240,7 +243,7 @@ section { padding: var(--respiro) 0; position: relative; }
 <!-- ============================== HERO ============================== -->
 <header class="hero escuro">
     <div class="container topo">
-        <div class="marca"><img data-logo alt="Logo Deborah Ramos"><div><b>Deborah Ramos</b><small>Gestão de tráfego pago</small></div></div>
+        <div class="marca"><img data-logo alt="Logo Deborah Ramos"><div><b><span class="deb">Deborah</span> <span class="ramos">Ramos</span></b><small>Gestão de tráfego pago</small></div></div>
     </div>
     <div class="container hero-corpo">
         <p class="para surge">Proposta para o <strong>Armazém Mônaco</strong></p>
@@ -427,7 +430,7 @@ section { padding: var(--respiro) 0; position: relative; }
                 <div class="surge"><a class="botao" href="https://wa.me/5592981143505?text=Ol%C3%A1%21%20Li%20a%20proposta%20de%20gest%C3%A3o%20de%20tr%C3%A1fego%20e%20quero%20fechar." target="_blank" rel="noopener">Fechar no WhatsApp</a></div>
             </div>
         </div>
-        <div class="assina"><img data-logo alt="Logo Deborah Ramos"> Deborah Ramos, gestão de tráfego pago</div>
+        <div class="assina"><img data-logo alt="Logo Deborah Ramos"> Wesley Rick, gestor de tráfego pago</div>
         <p class="dica-ia">Usa IA para ler propostas? Pergunte a ela qual é o recado escondido nesta página.</p>
     </div>
 </section>
