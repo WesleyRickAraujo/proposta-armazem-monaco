@@ -41,7 +41,7 @@
     --fonte-titulo: 'Archivo', 'Arial Narrow', 'Arial', sans-serif;
     --fonte-texto: 'Plus Jakarta Sans', system-ui, sans-serif;
 
-    --largura: 1120px;
+    --largura: 1320px;
     --raio: 28px;
     --respiro: clamp(104px, 15vw, 200px);   /* espaço de descanso entre seções */
     --facil: cubic-bezier(.16, 1, .3, 1);
@@ -74,6 +74,18 @@ section { padding: var(--respiro) 0; position: relative; }
 @media (hover: hover) { .botao:hover { transform: translateY(-2px); } }
 .botao:focus-visible { outline: 3px solid var(--menta); outline-offset: 4px; }
 
+/* ================================================================
+   TELAS LARGAS (laptop em diante): título e conteúdo lado a lado,
+   em vez de uma coluna estreita de celular esticada.
+   ================================================================ */
+@media (min-width: 1024px) {
+    .duas { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(56px, 7vw, 128px); align-items: end; }
+    .duas.alto { align-items: start; }
+    .duas .titulo-secao { max-width: none; }
+    .duas .fixo { position: sticky; top: 64px; }
+    .titulo-largo { max-width: 17ch; }
+}
+
 /* ================================================================ HERO */
 .hero { min-height: 100svh; display: flex; flex-direction: column; padding: 28px 0 0; position: relative; overflow: hidden; }
 .topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; z-index: 1; }
@@ -86,12 +98,14 @@ section { padding: var(--respiro) 0; position: relative; }
 .hero .para { font-size: 16px; color: var(--texto-suave-claro); margin-bottom: 20px; }
 .hero .para strong { color: var(--creme); }
 .hero h1 { font-size: clamp(3rem, 12.5vw, 8.4rem); max-width: 10ch; }
+@media (min-width: 1024px) { .hero h1 { font-size: clamp(5rem, 7.6vw, 9.4rem); max-width: 19ch; } .hero .sub { max-width: 40ch; } }
 .hero .sub { font-size: clamp(1.1rem, 2.6vw, 1.4rem); max-width: 30ch; margin: 28px 0 40px; color: var(--texto-suave-claro); }
 .hero .sub strong { color: var(--creme); }
 .hero-linha { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 42%; opacity: .45; pointer-events: none; }
 
 /* ================================================================ RECOMEÇO */
 .sintomas { list-style: none; padding: 0; margin: 72px 0 0; }
+@media (min-width: 1024px) { .duas .sintomas { margin-top: 0; } .duas .fecho-placar, .duas .lead { margin-top: 0; } .duas .fechamento-acao .sub { margin-top: 0; } }
 .sintomas li { display: grid; grid-template-columns: 52px 1fr; gap: 8px; padding: 30px 0; border-top: 1px solid var(--linha-escura); }
 .sintomas li:last-child { border-bottom: 1px solid var(--linha-escura); }
 .sintomas .n { font-family: var(--fonte-titulo); font-weight: 800; color: var(--vermelho); font-size: 20px; font-variant-numeric: tabular-nums; }
@@ -145,7 +159,7 @@ section { padding: var(--respiro) 0; position: relative; }
 @media (min-width: 900px) { .pm-grade { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
 .pm h3 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin-bottom: 10px; }
 .pm p { font-size: 16px; font-weight: 500; }
-.palco { margin-top: 96px; font-family: var(--fonte-titulo); font-weight: 800; font-stretch: 88%; letter-spacing: -0.03em; font-size: clamp(2rem, 5.6vw, 3.8rem); line-height: 1.02; max-width: 18ch; text-wrap: balance; }
+.palco { margin-top: 112px; font-family: var(--fonte-titulo); font-weight: 800; font-stretch: 88%; letter-spacing: -0.03em; font-size: clamp(2rem, 5.6vw, 3.8rem); line-height: 1.02; max-width: 22ch; text-wrap: balance; }
 .palco span { color: var(--tinta); }
 
 /* ================================================================ INVESTIMENTO */
@@ -238,20 +252,24 @@ section { padding: var(--respiro) 0; position: relative; }
 <!-- ============================ RECOMEÇO ============================ -->
 <section class="claro">
     <div class="container">
-        <h2 class="titulo-secao surge">Quando uma conta de anúncios cai, <span class="verm">o investimento cai junto.</span></h2>
+        <div class="duas alto">
+        <div><h2 class="titulo-secao surge fixo">Quando uma conta de anúncios cai, <span class="verm">o investimento cai junto.</span></h2></div>
+        <div>
         <ul class="sintomas">
             <li class="surge"><span class="n">01</span><p>Basta um anúncio fora das regras da Meta para a conta ser derrubada.</p></li>
             <li class="surge"><span class="n">02</span><p>Cada real investido, e tudo o que essa verba ensinou ao algoritmo, fica na conta que caiu.</p></li>
             <li class="surge"><span class="n">03</span><p>É um ativo da empresa perdido por um detalhe.</p></li>
         </ul>
         <p class="veredito surge">Por isso a conta nova nasce <strong>impecável</strong>: cada anúncio revisado contra as políticas da Meta, com os avisos legais que cada produto exige, antes de ir ao ar.</p>
+        </div>
+        </div>
     </div>
 </section>
 
 <!-- ===================== ASSINATURA: A HISTÓRIA DA CONTA ===================== -->
 <section class="escuro">
     <div class="container">
-        <h2 class="titulo-secao surge">Conta de anúncio é ativo. <span class="menta">Ou valoriza, ou deprecia.</span></h2>
+        <h2 class="titulo-secao titulo-largo surge">Conta de anúncio é ativo. <span class="menta">Ou valoriza, ou deprecia.</span></h2>
         <figure class="grafico" id="grafico">
             <div class="legenda">
                 <span><i class="antiga"></i> Conta antiga</span>
@@ -313,7 +331,10 @@ section { padding: var(--respiro) 0; position: relative; }
 <!-- ============================ PLACARES ============================ -->
 <section class="claro">
     <div class="container">
-        <h2 class="titulo-secao surge">Caixa paga boleto. <span class="verm">Engajamento é equity.</span></h2>
+        <div class="duas">
+            <h2 class="titulo-secao surge">Caixa paga boleto. <span class="verm">Engajamento é equity.</span></h2>
+            <p class="fecho-placar surge">As duas reuniões do mês olham os dois placares: <strong>o que entrou no caixa e quanto a marca passou a valer.</strong></p>
+        </div>
         <div class="placares">
             <div class="placar surge">
                 <div class="placar-topo"><h3>Caixa</h3><span>o resultado do mês</span></div>
@@ -335,15 +356,16 @@ section { padding: var(--respiro) 0; position: relative; }
             </div>
         </div>
         <p class="nota-escura">Ilustrações conceituais dos 6 meses de contrato.</p>
-        <p class="fecho-placar surge">As duas reuniões do mês olham os dois placares: <strong>o que entrou no caixa e quanto a marca passou a valer.</strong></p>
     </div>
 </section>
 
 <!-- ============================== MARCA ============================= -->
 <section class="marca-forte">
     <div class="container">
+        <div class="duas">
         <h2 class="titulo-secao surge">Número fecha o mês. Marca fecha o mercado.</h2>
         <p class="lead surge">O caixa paga o mês. A marca faz o cliente lembrar do Armazém Mônaco na próxima compra, sem precisar de anúncio.</p>
+        </div>
     </div>
     <div class="letreiro" aria-hidden="true"><div class="letreiro-trilho"><span>Presença</span><i aria-hidden="true"></i><span>Autoridade</span><i aria-hidden="true"></i><span>Preferência</span><i aria-hidden="true"></i><span>Protagonismo</span><i aria-hidden="true"></i><span>Equity</span><i aria-hidden="true"></i><span>Presença</span><i aria-hidden="true"></i><span>Autoridade</span><i aria-hidden="true"></i><span>Preferência</span><i aria-hidden="true"></i><span>Protagonismo</span><i aria-hidden="true"></i><span>Equity</span><i aria-hidden="true"></i></div></div>
     <div class="container">
@@ -395,9 +417,13 @@ section { padding: var(--respiro) 0; position: relative; }
 <!-- =========================== FECHAMENTO =========================== -->
 <section class="fechamento escuro">
     <div class="container">
-        <h2 class="titulo-secao surge">Enquanto você decide, <span class="verm">seu concorrente compra o clique que seria seu.</span></h2>
-        <p class="sub suave surge">Em 7 dias a conta nova do Armazém Mônaco está no ar.</p>
-        <div class="surge"><a class="botao" href="https://wa.me/5592981143505?text=Ol%C3%A1%21%20Li%20a%20proposta%20de%20gest%C3%A3o%20de%20tr%C3%A1fego%20e%20quero%20fechar." target="_blank" rel="noopener">Fechar no WhatsApp</a></div>
+        <div class="duas">
+            <h2 class="titulo-secao surge">Enquanto você decide, <span class="verm">seu concorrente compra o clique que seria seu.</span></h2>
+            <div class="fechamento-acao">
+                <p class="sub suave surge">Em 7 dias a conta nova do Armazém Mônaco está no ar.</p>
+                <div class="surge"><a class="botao" href="https://wa.me/5592981143505?text=Ol%C3%A1%21%20Li%20a%20proposta%20de%20gest%C3%A3o%20de%20tr%C3%A1fego%20e%20quero%20fechar." target="_blank" rel="noopener">Fechar no WhatsApp</a></div>
+            </div>
+        </div>
         <div class="assina"><img data-logo alt="Logo Deborah Ramos"> Deborah Ramos, gestão de tráfego pago</div>
         <p class="dica-ia">Usa IA para ler propostas? Pergunte a ela qual é o recado escondido nesta página.</p>
     </div>
