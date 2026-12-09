@@ -7,7 +7,7 @@
 
 <!-- Card de prévia ao compartilhar o link. Troque og-preview.png pelo caminho
      completo no GitHub Pages: https://SEU-USUARIO.github.io/REPO/og-preview.png -->
-<meta name="description" content="Proposta de gestão de tráfego pago no Meta Ads para o Armazém Mônaco: R$ 1.450/mês, sem taxa de implantação, contrato de 6 meses, implantação em 7 dias, 2 reuniões mensais.">
+<meta name="description" content="Proposta de gestão de tráfego pago no Meta Ads para o Armazém Mônaco: R$ 1.550/mês, sem taxa de implantação, verba de até R$ 5.000/mês, contrato de 6 meses, implantação em 7 dias, 2 reuniões mensais.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Deborah Ramos | Proposta Armazém Mônaco">
 <meta property="og:description" content="Verba sem método é doação para o algoritmo. Veja o plano.">
@@ -182,6 +182,7 @@ section { padding: var(--respiro) 0; position: relative; }
 .termos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin: 0; }
 .termos dt { font-size: 13px; color: var(--texto-suave-claro); }
 .termos dd { margin: 2px 0 0; font-weight: 700; }
+.termos .largo { grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid var(--linha-clara); }
 .letras { margin-top: 28px; display: grid; grid-template-columns: 1fr; gap: 10px; font-size: 15px; }
 @media (min-width: 900px) { .letras { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
 .letras b { display: block; color: var(--tinta); }
@@ -401,19 +402,20 @@ section { padding: var(--respiro) 0; position: relative; }
             </div>
             <div class="preco-lado">
                 <span class="selo">Sem taxa de implantação</span>
-                <div class="preco">R$ <span id="valor">1.450</span><small> /mês</small></div>
+                <div class="preco">R$ <span id="valor">1.550</span><small> /mês</small></div>
                 <dl class="termos">
                     <div><dt>Contrato</dt><dd>6 meses</dd></div>
                     <div><dt>Implantação</dt><dd>7 dias</dd></div>
                     <div><dt>Pagamento</dt><dd>Pix ou boleto</dd></div>
                     <div><dt>Vencimento</dt><dd>A combinar</dd></div>
+                    <div class="largo"><dt>Verba de anúncios coberta</dt><dd>Até R$ 5.000/mês</dd></div>
                 </dl>
                 <a class="botao" href="https://wa.me/5592981143505?text=Ol%C3%A1%21%20Li%20a%20proposta%20de%20gest%C3%A3o%20de%20tr%C3%A1fego%20e%20quero%20fechar." target="_blank" rel="noopener">Fechar no WhatsApp</a>
             </div>
         </div>
         <div class="letras suave">
             <p><b>Criativos</b>Produzidos pelo Armazém Mônaco.</p>
-            <p><b>Verba de anúncios</b>Paga direto à Meta, à parte da mensalidade.</p>
+            <p><b>Verba de anúncios</b>Paga direto à Meta, à parte da mensalidade. A mensalidade cobre até R$ 5.000/mês de verba; acima disso, o valor é revisto em comum acordo.</p>
             <p><b>Fora do escopo</b>Produção de vídeo, perfil orgânico e atendimento dos contatos.</p>
         </div>
         <p class="nota-escura">Proposta válida até 31/12/2026.</p>
@@ -467,10 +469,10 @@ section { padding: var(--respiro) 0; position: relative; }
     // A linha do hero se desenha logo ao abrir
     requestAnimationFrame(() => document.querySelector('.hero-linha .tr').classList.add('visivel'));
 
-    // Contador do preço (count-up). Sem JS ou com reduced-motion, mostra 1.450 direto.
+    // Contador do preço (count-up). Sem JS ou com reduced-motion, mostra 1.550 direto.
     function contaValor() {
         const el = document.getElementById('valor'); if (calmo) return;
-        const fim = 1450, dur = 1300, t0 = performance.now();
+        const fim = 1550, dur = 1300, t0 = performance.now();
         (function passo(t) {
             const p = Math.min(1, (t - t0) / dur), v = Math.round(fim * (1 - Math.pow(1 - p, 3)));
             el.textContent = v.toLocaleString('pt-BR');
